@@ -10,6 +10,8 @@ import {
   RefreshControl,
   Animated,
   Easing,
+  BackHandler,
+  Alert,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome';
@@ -24,7 +26,7 @@ import {
   faChartBar,
   faArrowRight,
 } from '@fortawesome/free-solid-svg-icons';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useFocusEffect } from '@react-navigation/native';
 import axios, { all } from 'axios';
 import {
   findLatestBilan,
@@ -95,6 +97,24 @@ const Home = () => {
   useEffect(() => {
     fetchData();
   }, []);
+
+  useFocusEffect(
+    React.useCallback(() => {
+      const onBackPress = () => {
+        Alert.alert('Quitter', 'Êtes-vous sûr de vouloir quitter ?', [
+          { text: 'Non', style: 'cancel' },
+          { text: 'Oui', onPress: () => BackHandler.exitApp() },
+        ]);
+        return true; // Bloque l'action par défaut
+      };
+
+      const subscription = BackHandler.addEventListener('hardwareBackPress', onBackPress);
+
+      return () => {
+        subscription.remove();
+      };
+    }, []),
+  );
 
   const onRefresh = () => {
     setRefreshing(true);

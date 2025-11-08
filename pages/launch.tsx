@@ -121,7 +121,7 @@ const Launch = () => {
         ]}
       >
         <Text style={styles.footerText}>Powered by b2la it com</Text>
-        <Text style={styles.versionText}>Version 1.0.0</Text>
+        <Text style={styles.versionText}>Version 1.0.2</Text>
       </Animated.View>
     </SafeAreaView>
   );
